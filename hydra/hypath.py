@@ -37,7 +37,7 @@ class ScoreGraph:
         # Finished state
         self.song = song
         half_windows = hymisc.drum_half_windows_ms([ts.timecode.ms for ts in song._sequence])
-        self.upperbound =upperbound if upperbound else 140
+        self.upperbound = upperbound if upperbound else 2 * max(half_windows)
         self.start = ScoreGraphNode(song.start_time(), False)
         self.length = 0
         self.songfeatures = song.features
@@ -86,7 +86,7 @@ class ScoreGraph:
             self.store_new_backend(timestamp, half_window, score_groups['sp'], score_groups['sp'] - score_groups['sqout_reduction'])
             
             if timestamp.flag_sp:
-                # If any deacts are only the squeeze window away (140ms), keep a non-extended copy of them (SqOut)
+                # If any deacts are only the squeeze window away (upperbound), keep a non-extended copy of them (SqOut)
                 sqout_deacts = set([tc for tc in self._pending_deacts if tc.ms - timestamp.timecode.ms < self.upperbound])
                 
                 # Deact timecodes that can be extended by this sp: current pending deacts as well as very recently handled deacts (SqIn)
@@ -106,6 +106,8 @@ class ScoreGraph:
             if timestamp.has_activation():
                 self.advance_tracks(timestamp.timecode, timestamp.chord)
                 self.add_act_edge(timestamp.chord, score_groups['sp'], score_groups['skipped_dynamic_reduction'], timestamp.activation_length, song)
+                # A custom upperbound replaces the per-note squeeze limit
+                self._base_track_head.branch_edge.activation_half_window = math.inf if upperbound else half_window
                 
                 self._pending_deacts.add(timestamp.timecode.plusmeasure(4, song))
                 self._pending_deacts.add(timestamp.timecode.plusmeasure(6, song))
@@ -176,6 +178,7 @@ class ScoreGraph:
                 # If there are more than 1, it's probably a charting error, but ya know
                 recent_edge.sqinout_time = timestamp.timecode
                 recent_edge.sqinout_timing = offset_ms
+                recent_edge.sqinout_half_window = half_window
                 recent_edge.late_sqin_count += 1
                 recent_edge.sqin_time = recent_edge.sqin_time.plusmeasure(2, self.song)
         
@@ -268,6 +271,7 @@ class ScoreGraph:
             if recent_backend.is_sp and not deact_edge.sqinout_time:
                 deact_edge.sqinout_time = recent_backend.timecode
                 deact_edge.sqinout_timing = offset_ms
+                deact_edge.sqinout_half_window = recent_backend.half_window_ms
                 deact_edge.sqout_time = deact_edge.sqout_time.plusmeasure(2, self.song)
                 deact_edge.sqin_time = deact_edge.sqin_time.plusmeasure(2, self.song)
         
@@ -343,6 +347,7 @@ class ScoreGraphEdge:
         
         self.sqinout_time = None
         self.sqinout_timing = None
+        self.sqinout_half_window = None
         
         self.late_sqin_count = 0
         self.sqout_time = None
@@ -555,6 +560,7 @@ class GraphPath:
             self.sp_end_time = parent_path.sp_end_time
             self.sp_ready_time = parent_path.sp_ready_time
             self.sp_ready_slack = parent_path.sp_ready_slack
+            self.act_half_window = parent_path.act_half_window
             self.skipped_e_offset = parent_path.skipped_e_offset
         else:
             self.data = hydata.Path()
@@ -566,6 +572,7 @@ class GraphPath:
             self.sp_end_time = None
             self.sp_ready_time = None
             self.sp_ready_slack = None # half hit window of the note that made sp ready
+            self.act_half_window = None # half hit window of the current activation note
             self.skipped_e_offset = None
             
     
@@ -650,6 +657,7 @@ class GraphPath:
         
         # Activated paths immediately "spend" the sp and just know what time the sp ends.
         new_path.sp = 0
+        new_path.act_half_window = br_edge.activation_half_window
         
         new_act = hydata.Activation()
         new_act.skips = self.currentskips
@@ -755,6 +763,12 @@ class GraphPath:
                 normal_deact = self.create_deactivated_path(False)
                 return False, normal_deact
             case 'sqinout':
+                if abs(br_edge.sqinout_timing) > self.act_half_window + br_edge.sqinout_half_window:
+                    # Too far to squeeze: SP always gets an early note, never a late one
+                    if br_edge.sqinout_timing > 0:
+                        return False, self.create_deactivated_path(False)
+                    self.sp_end_time = br_edge.sqin_time
+                    return True, None
                 sqout_deact = self.create_deactivated_path(True)
                 self.data._activations[-1].sqinouts.append(hydata.SqIn(br_edge.sqinout_timing))
                 self.sp_end_time = br_edge.sqin_time
