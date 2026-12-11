@@ -193,17 +193,17 @@ class TestRegression(unittest.TestCase):
 
     def test_14(self): # Between the Buried and Me - (b) The Decade of Statues
         self._test_pathlist("..\\test\\input\\common\\Summer Blast _25 Setlist\\Tier 6\\Between the Buried and Me - (B) The Decade Of Statues\\notes.mid", 10, {
-                1058450 : ["0 4 4 0 1 1"],
-                1056850 : ["2 3 4 0 1 1", "0 4 4 0 1 2"],
-                1056190 : ["0 4 2 3 1 1"],
-                1055930 : ["0 4 4 0 1 3"],
-                1055610 : ["0 4 4 4 1"],
-                1055570 : ["1 3 4 0 1 1"],
-                1055250 : ["2 3 4 0 1 2"],
-                1054750 : ["0 5 4 0 1 1"],
-                1054590 : ["2 3 2 3 1 1", "0 4 2 3 1 2"],
-                1054330 : ["2 3 4 0 1 3"],
-                1054210 : ["2 2 4 0 1 1"],
+                1057670 : ["0 4 4 0 1 1"],
+                1056590 : ["2 3 4 0 1 1"],
+                1055810 : ["0 4 4 0 1 2"],
+                1055410 : ["0 4 2 3 1 1"],
+                1055310 : ["1 3 4 0 1 1"],
+                1054890 : ["0 4 4 0 1 3"],
+                1054730 : ["2 3 4 0 1 2"],
+                1054570 : ["0 4 4 4 1"],
+                1054330 : ["2 3 2 3 1 1"],
+                1053970 : ["0 5 4 0 1 1"],
+                1053950 : ["2 2 4 0 1 1"],
             })
 
     def test_15(self): # Victoria - Grow
@@ -383,17 +383,17 @@ class TestRegression(unittest.TestCase):
 
     def test_28(self): # Four Year Strong - Wasting Time (Eternal Summer)
         self._test_pathlist("..\\test\\input\\common\\Summer Blast _25 Setlist\\Tier 3\\Four Year Strong - Wasting Time (Eternal Summer)\\notes.mid", 10, {
-                510070 : ["3 E0 0 0"],
-                507470 : ["2 1 0 0"],
-                504370 : ["3 E2 0"],
-                501130 : ["1 0 0 0"],
-                499850 : ["2 4 0"],
-                499290 : ["1 1 0 0"],
-                498670 : ["3 E0 3"],
-                496070 : ["2 1 3"],
-                495010 : ["2 0 0 0"],
-                494890 : ["2 3 0"],
-                493510 : ["3 E1 1"],
+                509810 : ["3 E0 0 0"],
+                507210 : ["2 1 0 0"],
+                504110 : ["3 E2 0"],
+                500870 : ["1 0 0 0"],
+                499590 : ["2 4 0"],
+                499030 : ["1 1 0 0"],
+                498210 : ["3 E0 3"],
+                495610 : ["2 1 3"],
+                494750 : ["2 0 0 0"],
+                494630 : ["2 3 0"],
+                493050 : ["3 E1 1"],
             })
 
     def test_29(self): # Dream Theater - Overture 1928
@@ -413,17 +413,17 @@ class TestRegression(unittest.TestCase):
 
     def test_32(self): # Matt McGuire - Avalanche [Bring Me The Horizon]
         self._test_pathlist("..\\test\\input\\common\\Summer Blast _25 Setlist\\Tier 2\\Matt McGuire - Avalanche [Bring Me The Horizon]\\notes.mid", 10, {
-                565850 : ["0 0 2+ 4 0"],
-                565450 : ["0 0 2+ 4 1"],
-                565390 : ["1 3 6 0"],
-                565230 : ["0 6+ 4 0"],
-                565170 : ["1 4 4 0"],
-                565150 : ["0 0 2- 6 0"],
-                564990 : ["1 3 6 1", "0 6- 6 0"],
-                564830 : ["0 6+ 4 1"],
-                564770 : ["1 4 4 1"],
-                564750 : ["0 0 2- 6 1"],
+                565390 : ["1 3 6 0", "0 0 2+ 4 0"],
+                565030 : ["0 6+ 4 0"],
+                564990 : ["1 3 6 1", "0 0 2+ 4 1", "0 6- 6 0"],
+                564890 : ["0 0 2- 6 0"],
+                564710 : ["1 4 4 0"],
+                564630 : ["0 6+ 4 1"],
                 564610 : ["1 2+ 6 0"],
+                564590 : ["0 6- 6 1"],
+                564490 : ["0 0 2- 6 1"],
+                564310 : ["1 4 4 1"],
+                564210 : ["1 2+ 6 1"],
             })
 
     def test_33(self): # Dance Gavin Dance - Young Robot
@@ -593,17 +593,17 @@ class TestRegression(unittest.TestCase):
 
     def test_46(self): # DOMi & JD Beck - Zildjian LIVE! Performance 2020
         self._test_pathlist("..\\test\\input\\common\\IB24\\T7\\DOMi & JD Beck - Zildjian LIVE! Performance 2020\\notes.mid", 10, {
-                1248495 : ["0 2+ 1 3 0"],
-                1248075 : ["0 2- 3 3 0"],
-                1247535 : ["2 1+ 1 3 0"],
-                1247115 : ["2 1- 3 3 0"],
-                1246055 : ["0 2+ 0 3 0"],
-                1246035 : ["0 1 3 3 0"],
-                1245315 : ["0 2- 2 3 0"],
+                1248235 : ["0 2+ 1 3 0"],
+                1247815 : ["0 2- 3 3 0"],
+                1247015 : ["2 1+ 1 3 0"],
+                1246595 : ["2 1- 3 3 0"],
+                1245595 : ["0 2+ 0 3 0"],
+                1245575 : ["0 1 3 3 0"],
                 1245255 : ["0 2+ 1 1 0 0"],
-                1245095 : ["2 1+ 0 3 0"],
-                1245075 : ["2 0 3 3 0"],
-                1245055 : ["0 2- 0 1 3 0"],
+                1245015 : ["0 2+ 1 0 0 0"],
+                1244855 : ["0 2- 2 3 0"],
+                1244835 : ["0 2- 3 1 0 0"],
+                1244795 : ["0 2- 0 1 3 0"],
             })
 
     def test_47(self): # Conquering Dystopia - Prelude to Obliteration
@@ -629,16 +629,16 @@ class TestRegression(unittest.TestCase):
     def test_49(self): # Senri Kawaguchi - Ladies Talk [Kiyo Sen] (Drumeo Performance)
         self._test_pathlist("..\\test\\input\\common\\IB24\\T6\\Senri Kawaguchi - Ladies Talk [Kiyo Sen] (Drumeo Performance)\\notes.mid", 10, {
                 1229730 : ["0 E1+ E0 E0 0 E0 0 0"],
-                1229470 : ["0 E2 4 2+ 0 0"],
-                1229410 : ["0 E2 4 2- 1 0"],
-                1229070 : ["0 E1+ E0 E1 2+ 0 0"],
-                1229010 : ["0 E1+ E0 E1 2- 1 0"],
+                1229210 : ["0 E2 4 2+ 0 0"],
+                1229150 : ["0 E2 4 2- 1 0"],
                 1228970 : ["1+ 0- E0 E0 0 E0 0 0"],
-                1228690 : ["0 E2 4 3 0 0"],
+                1228810 : ["0 E1+ E0 E1 2+ 0 0"],
+                1228750 : ["0 E1+ E0 E1 2- 1 0"],
                 1228630 : ["0 E1+ E0 E0 0 E3- 0"],
-                1228310 : ["1+ 0- E0 E1 2+ 0 0"],
-                1228290 : ["0 E1+ E0 E1 3 0 0", "0 E0 1- 4 2+ 0 0"],
-                1228250 : ["1+ 0- E0 E1 2- 1 0", "0 E2 0 E0 0 E0 0 0"],
+                1228430 : ["0 E2 4 3 0 0"],
+                1228250 : ["0 E2 0 E0 0 E0 0 0"],
+                1228050 : ["1+ 0- E0 E1 2+ 0 0"],
+                1228030 : ["0 E1+ E0 E1 3 0 0", "0 E0 1- 4 2+ 0 0"],
             })
 
     def test_50(self): # Pathfinder - When The Sunrise Breaks The Darkness
@@ -673,17 +673,17 @@ class TestRegression(unittest.TestCase):
 
     def test_54(self): # HopH2O - Nasty (Tinashe)
         self._test_pathlist("..\\test\\input\\common\\IB24\\T6\\HopH2O - Nasty (Tinashe)\\notes.mid", 10, {
-                593950 : ["0 3 2"],
-                590770 : ["1 2 2"],
-                582630 : ["0 0 1 2"],
+                593750 : ["0 3 2"],
+                590570 : ["1 2 2"],
+                582430 : ["0 0 1 2"],
                 578950 : ["0 3 0 1"],
-                578850 : ["1 3 1"],
-                577870 : ["0 0 2 1"],
-                575790 : ["0 3 3"],
+                578650 : ["1 3 1"],
+                577670 : ["0 0 2 1"],
                 575770 : ["1 2 0 1"],
+                575590 : ["0 3 3"],
                 575230 : ["0 3 1"],
-                574710 : ["1 0 0+ 1"],
-                573110 : ["1 0 0- 2"],
+                574510 : ["1 0 0+ 1"],
+                572910 : ["1 0 0- 2"],
             })
 
     def test_55(self): # Hannes Grossmann - Vacant Dreams
@@ -768,17 +768,17 @@ class TestRegression(unittest.TestCase):
 
     def test_63(self): # Meshuggah - Nostrum
         self._test_pathlist("..\\test\\input\\common\\IB24\\T5\\Meshuggah - Nostrum\\notes.mid", 10, {
-                1079130 : ["0 2 1 0"],
-                1077970 : ["1 2 1 0"],
+                1078870 : ["0 2 1 0"],
+                1077710 : ["1 2 1 0"],
                 1075510 : ["0 0 0 0+ 0"],
-                1075370 : ["0 3 0+ 0"],
+                1074850 : ["0 3 0+ 0"],
                 1074350 : ["1 0 0 0+ 0"],
-                1074210 : ["1 3 0+ 0"],
                 1073830 : ["4 0 0+ 0"],
-                1072290 : ["0 2 1 2"],
+                1073690 : ["1 3 0+ 0"],
                 1072130 : ["0 1- 0 0+ 0"],
-                1071490 : ["0 2 0 0 0"],
-                1071130 : ["1 2 1 2"],
+                1072030 : ["0 2 1 2"],
+                1071230 : ["0 2 0 0 0"],
+                1070970 : ["1 1- 0 0+ 0"],
             })
 
     def test_64(self): # Mastodon - Megalodon
@@ -828,17 +828,17 @@ class TestRegression(unittest.TestCase):
 
     def test_67(self): # Tesseract - Deception - Concealing Fate, Pt. 2
         self._test_pathlist("..\\test\\input\\common\\IB24\\T4\\Tesseract - Deception - Concealing Fate, Pt. 2\\notes.mid", 10, {
-                1015340 : ["0 1 5 0 4"],
-                1014820 : ["0 2 5 0 4"],
-                1014680 : ["1 1 5 0 4"],
-                1014500 : ["0 1 6 0 4"],
-                1014480 : ["2 E0 5 0 4"],
-                1014160 : ["1 2 5 0 4"],
-                1013980 : ["0 2 6 0 4"],
-                1013840 : ["1 1 6 0 4"],
-                1013640 : ["2 E0 6 0 4"],
-                1013320 : ["1 2 6 0 4"],
-                1011960 : ["0 0 6+ 0 4"],
+                1014820 : ["0 1 5 0 4"],
+                1014300 : ["0 2 5 0 4"],
+                1013900 : ["1 1 5 0 4"],
+                1013720 : ["0 1 6 0 4"],
+                1013440 : ["2 E0 5 0 4"],
+                1013380 : ["1 2 5 0 4"],
+                1013200 : ["0 2 6 0 4"],
+                1012800 : ["1 1 6 0 4"],
+                1012340 : ["2 E0 6 0 4"],
+                1012280 : ["1 2 6 0 4"],
+                1011440 : ["0 0 6+ 0 4"],
             })
 
     def test_68(self): # sungazer - All These People
