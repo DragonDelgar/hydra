@@ -99,7 +99,7 @@ class Song:
         
         Rule: Try to put activations on downbeats. A note needs to be within
         1/2 beat of the downbeat. Choose the closest note and if there's a tie
-        use the later note. Activations are 1/2 measure long.
+        use the later note. Fills start on the downbeat. The first is skipped.
         Whenever an activation is placed, ignore the next 3 measures.
         """
         if all(not ts.has_activation() for ts in self._sequence):
@@ -132,14 +132,16 @@ class Song:
                         measuremap[measure] = (tick, timestamp, dist, pre_tpm)
 
             ACT_COOLDOWN_MEASURES = 4
-            MAX_DISTANCE = self.tick_resolution // 2
+            MAX_DISTANCE = self.tick_resolution // 2 + 1
             last_act_measure = None
             for measure in measuremap.keys():
+                if measure == 1:
+                    continue
                 if last_act_measure is not None and measure < last_act_measure + ACT_COOLDOWN_MEASURES:
                     continue
-                _, ts, bestdist, pre_tpm = measuremap[measure]
+                tick, ts, bestdist, _ = measuremap[measure]
                 if ts is not None and bestdist <= MAX_DISTANCE:
-                    ts.activation_length = pre_tpm // 2
+                    ts.activation_length = ts.timecode.ticks - tick
                     last_act_measure = measure
 
     def start_time(self):
@@ -479,7 +481,7 @@ class MidiParser:
                 prevchord_dist = None
             nextchord_dist = tick - self._fill_end_tick
             
-            if (nextchord_dist <= self.song.tick_resolution // 32
+            if (nextchord_dist <= self.song.tick_resolution // 32 + 1
                 and (prevchord_dist is None or nextchord_dist <= prevchord_dist)
             ):
                 # Let the activation apply to this chord if it's at most
@@ -904,7 +906,7 @@ class ChartParser:
                 prevchord_dist = None
             
             nextchord_dist = tick - self._fill_end_tick
-            if (nextchord_dist <= self.song.tick_resolution // 32
+            if (nextchord_dist <= self.song.tick_resolution // 32 + 1
                 and (prevchord_dist is None or nextchord_dist <= prevchord_dist)
             ):
                 # Let the activation apply to this chord if it's at most
