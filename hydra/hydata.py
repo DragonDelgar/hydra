@@ -1102,13 +1102,14 @@ class Chord:
         self[color].dynamictype = NoteDynamicType.ACCENT
 
     def activation_note(self):
-        for c in [
+        # Cymbals rank above toms
+        for c in sorted([
             NoteColor.GREEN,
             NoteColor.BLUE,
             NoteColor.YELLOW,
             NoteColor.RED,
             NoteColor.KICK,
-        ]:
+        ], key=lambda c: self[c] is None or not self[c].is_cymbal()):
             if (note := self[c]) is not None:
                 return note
         raise ValueError
