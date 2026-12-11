@@ -1,4 +1,6 @@
 from functools import total_ordering
+from itertools import pairwise
+import math
 import pathlib
 import sys
 
@@ -16,6 +18,21 @@ HYDRA_VERSION = (1,3,1)
 
 """Current Clone Hero version, just to display so the user can confirm."""
 ENGINE_LABEL = "Clone Hero v1.1.0.6142"
+
+
+"""Clone Hero drum hit window: half window = A*x^2 + B*x + C, where x sums
+half the gap to each neighboring chord, clamped to MIN..MAX."""
+DRUM_WINDOW_SIDE_MIN_MS = 37.5
+DRUM_WINDOW_SIDE_MAX_MS = 85
+DRUM_WINDOW_A = -0.00223425815
+DRUM_WINDOW_B = 0.942857142857
+DRUM_WINDOW_C = -10
+
+def drum_half_windows_ms(times_ms):
+    """How early or late each chord can be hit (about 48 to 86 ms)."""
+    gaps = [math.inf, *(b - a for a, b in pairwise(times_ms)), math.inf]
+    sides = [min(max(gap / 2, DRUM_WINDOW_SIDE_MIN_MS), DRUM_WINDOW_SIDE_MAX_MS) for gap in gaps]
+    return [DRUM_WINDOW_A * x * x + DRUM_WINDOW_B * x + DRUM_WINDOW_C for x in map(sum, pairwise(sides))]
 
 
 """Feature flags"""
