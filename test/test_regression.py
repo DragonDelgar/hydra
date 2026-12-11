@@ -1023,17 +1023,17 @@ class TestRegression(unittest.TestCase):
 
     def test_84(self): # Stone Temple Pilots - Trippin' on a Hole in a Paper Heart
         self._test_pathlist("..\\test\\input\\common\\IB24\\T2\\Stone Temple Pilots - Trippin on a Hole in a Paper Heart\\notes.chart", 10, {
+                379655 : ["0 0 E2 E0"],
+                379635 : ["3 E2 E0"],
+                379255 : ["2 3 E0"],
+                378855 : ["0 0 E0 0 E0"],
+                378835 : ["3 E0 0 E0"],
+                378395 : ["0 0 E3 E0"],
+                378375 : ["3 E3 E0"],
                 377735 : ["2 1 0"],
+                377675 : ["1 E0 E2 E0"],
                 377535 : ["2 2 0"],
-                377415 : ["0 0 0 0"],
-                377395 : ["3 0 0"],
-                375915 : ["0 1 0 0"],
-                375755 : ["2 0 2"],
-                375355 : ["0 3 0"],
-                375315 : ["4 0 0"],
-                374515 : ["1 2 0"],
-                374235 : ["2 1 1"],
-                374035 : ["2 2 1"],
+                377515 : ["0 0 E0 2"],
             })
 
     def test_85(self): # Nova Charisma - The Greater Cause
